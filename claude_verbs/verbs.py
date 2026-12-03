@@ -171,7 +171,7 @@ def copy(src, dest, host: str | None = None, *, timeout: float = DEFAULT_TIMEOUT
             raise FileNotFoundError(str(s))
         limit = _timeout if _timeout is not None else timeout
         if a["host"] is None or is_local(a["host"]):
-            d = Path(a["dest"] if a["host"] is None else local_path(a["dest"]))
+            d = Path(os.path.expanduser(str(a["dest"])) if a["host"] is None else local_path(a["dest"]))   # ~ expands locally too (12-03)
             d.parent.mkdir(parents=True, exist_ok=True)
             if s.is_dir():
                 shutil.copytree(s, d, dirs_exist_ok=True)
